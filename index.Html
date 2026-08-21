@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAWABZADA Supermarket | Online Grocery</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#16a34a',
+                        primaryDark: '#15803d',
+                        secondary: '#f97316'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- TOP BAR -->
+    <div class="bg-emerald-900 text-white text-xs py-2 px-4 flex justify-between items-center">
+        <div>
+            <span><i class="fa-solid fa-phone"></i> WhatsApp Order: <strong>+971 58 284 7810</strong></span>
+        </div>
+        <div class="font-semibold text-amber-300">
+            ⚡ Fast Delivery Guaranteed | Developed by NAWABZADA
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="filterCategory('all')">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold shadow">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-black tracking-tight text-gray-900">NAWABZADA</span>
+                        <span class="text-xs block text-primary font-bold -mt-1 uppercase tracking-widest">Supermarket</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center space-x-3">
+                    <!-- Add Product Button (Admin) -->
+                    <button onclick="toggleModal('addProductModal')" class="bg-emerald-100 text-primary hover:bg-primary hover:text-white px-3 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1">
+                        <i class="fa-solid fa-plus-circle"></i> <span class="hidden sm:inline">Add Product</span>
+                    </button>
+
+                    <!-- Login Button -->
+                    <button onclick="toggleModal('loginModal')" id="loginBtn" class="border border-gray-300 hover:border-primary text-gray-700 px-3 py-2 rounded-lg text-sm font-medium transition flex items-center gap-1">
+                        <i class="fa-regular fa-user"></i> <span id="userLabel">Login</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button onclick="toggleModal('cartModal')" class="bg-primary hover:bg-primaryDark text-white px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span class="hidden sm:inline">Cart</span>
+                        <span id="cartCount" class="bg-amber-400 text-black text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORIES BAR -->
+        <div class="bg-gray-100 border-t border-gray-200 overflow-x-auto py-2.5 px-4">
+            <div class="max-w-7xl mx-auto flex space-x-2 min-w-max">
+                <button onclick="filterCategory('all')" class="cat-btn active bg-primary text-white px-4 py-1.5 rounded-full text-xs font-bold transition">All Items</button>
+                <button onclick="filterCategory('Drinks')" class="cat-btn bg-white hover:bg-primary hover:text-white text-gray-700 px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">🥤 Drinks</button>
+                <button onclick="filterCategory('Chips')" class="cat-btn bg-white hover:bg-primary hover:text-white text-gray-700 px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">🥔 Chips</button>
+                <button onclick="filterCategory('Sweet')" class="cat-btn bg-white hover:bg-primary hover:text-white text-gray-700 px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">🍬 Sweets</button>
+                <button onclick="filterCategory('Fruits')" class="cat-btn bg-white hover:bg-primary hover:text-white text-gray-700 px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">🍎 Fruits</button>
+                <button onclick="filterCategory('Food')" class="cat-btn bg-white hover:bg-primary hover:text-white text-gray-700 px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">🍚 Food</button>
+                <button onclick="filterCategory('NonFood')" class="cat-btn bg-white hover:bg-primary hover:text-white text-gray-700 px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">🧼 Non-Food</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <header class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white py-10 px-4 text-center">
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-2">Taza Grocery & Supermarket Items</h1>
+        <p class="text-emerald-200 text-sm sm:text-base max-w-xl mx-auto mb-4">Direct Order on WhatsApp with Quick Home Delivery!</p>
+        <div class="inline-flex items-center gap-2 bg-emerald-700/50 backdrop-blur px-4 py-2 rounded-full text-xs sm:text-sm border border-emerald-500/30">
+            <span>📞 Order Line: <strong>+971582847810</strong></span>
+        </div>
+    </header>
+
+    <!-- MAIN PRODUCT LISTING -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 id="currentCategoryHeading" class="text-2xl font-bold text-gray-800">All Products</h2>
+            <span id="productCount" class="text-sm text-gray-500 font-medium">Showing all items</span>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <!-- Dynamic Products will load here -->
+        </div>
+    </main>
+
+    <!-- CART & DELIVERY MODAL -->
+    <div id="cartModal" class="fixed inset-0 bg-black/60 hidden z-50 flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl overflow-hidden">
+            <!-- Cart Header -->
+            <div class="p-4 bg-primary text-white flex justify-between items-center">
+                <h3 class="text-lg font-bold"><i class="fa-solid fa-cart-arrow-down"></i> Your Order Cart</h3>
+                <button onclick="toggleModal('cartModal')" class="text-white hover:text-gray-200 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Cart items load here -->
+            </div>
+
+            <!-- Delivery & Checkout Form -->
+            <div class="p-4 bg-gray-50 border-t border-gray-200 space-y-3">
+                <div class="flex justify-between text-base font-bold text-gray-900">
+                    <span>Total Amount:</span>
+                    <span id="cartTotal" class="text-primary font-black">AED 0.00</span>
+                </div>
+
+                <!-- Customer Details -->
+                <div class="space-y-2 text-xs">
+                    <input type="text" id="custName" placeholder="Your Full Name" class="w-full p-2 border rounded-md">
+                    <input type="text" id="custPhone" placeholder="Your Phone Number" class="w-full p-2 border rounded-md">
+                    <textarea id="custAddress" placeholder="Delivery Full Address / Flat / Street" class="w-full p-2 border rounded-md" rows="2"></textarea>
+                    
+                    <select id="deliveryOption" class="w-full p-2 border rounded-md bg-white">
+                        <option value="Standard Delivery (1-2 Hours)">Standard Delivery (1-2 Hours) - AED 5</option>
+                        <option value="Express Delivery (30 Mins)">Express Delivery (30 Mins) - AED 10</option>
+                        <option value="Store Pickup">Store Self Pickup - Free</option>
+                    </select>
+                </div>
+
+                <!-- WhatsApp Order Button -->
+                <button onclick="sendOrderToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2 shadow-lg transition">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Confirm & Order on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD PRODUCT MODAL (ADMIN) -->
+    <div id="addProductModal" class="fixed inset-0 bg-black/60 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-gray-900"><i class="fa-solid fa-plus-circle text-primary"></i> Add New Product</h3>
+                <button onclick="toggleModal('addProductModal')" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="addProductForm" onsubmit="handleProductAdd(event)" class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-gray-600 font-semibold mb-1">Product Title</label>
+                    <input type="text" id="newProdName" required placeholder="e.g. Fresh Mangoes / Lays" class="w-full p-2 border rounded-lg">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-gray-600 font-semibold mb-1">Category</label>
+                        <select id="newProdCategory" required class="w-full p-2 border rounded-lg">
+                            <option value="Drinks">Drinks</option>
+                            <option value="Chips">Chips</option>
+                            <option value="Sweet">Sweet</option>
+                            <option value="Fruits">Fruits</option>
+                            <option value="Food">Food</option>
+                            <option value="NonFood">NonFood</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 font-semibold mb-1">Price (AED)</label>
+                        <input type="number" step="0.5" id="newProdPrice" required placeholder="10.00" class="w-full p-2 border rounded-lg">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gray-600 font-semibold mb-1">Image URL</label>
+                    <input type="url" id="newProdImg" required placeholder="https://..." class="w-full p-2 border rounded-lg">
+                </div>
+                <button type="submit" class="w-full bg-primary hover:bg-primaryDark text-white font-bold py-2.5 rounded-lg mt-2">
+                    Save & List Product
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="fixed inset-0 bg-black/60 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm p-6 text-center">
+            <h3 class="text-xl font-bold mb-2">Customer Login</h3>
+            <p class="text-xs text-gray-500 mb-4">Login karein taake order jaldi place ho sake.</p>
+            <input type="text" id="loginUser" placeholder="Aapka Naam" class="w-full p-2.5 border rounded-lg mb-3 text-sm">
+            <input type="password" placeholder="Password (Optional)" class="w-full p-2.5 border rounded-lg mb-4 text-sm">
+            <button onclick="handleLogin()" class="w-full bg-primary hover:bg-primaryDark text-white font-bold py-2 rounded-lg mb-2">Login</button>
+            <button onclick="toggleModal('loginModal')" class="text-xs text-gray-500 hover:underline">Close</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 py-8 px-4 text-center mt-12">
+        <div class="max-w-7xl mx-auto space-y-3">
+            <h3 class="text-xl font-bold text-white">NAWABZADA SUPERMARKET</h3>
+            <p class="text-xs text-gray-400">All kinds of Food, Non-Food, Fruits, Chips, Sweets & Drinks available with fast delivery.</p>
+            <div class="text-sm font-semibold text-emerald-400">
+                Direct WhatsApp Hotline: <a href="https://wa.me/971582847810" target="_blank" class="underline">00971582847810</a>
+            </div>
+            <div class="border-t border-gray-800 pt-4 text-xs text-gray-500">
+                © 2025 All Rights Reserved | <strong>Developed by NAWABZADA</strong>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const WTSP_NUMBER = "971582847810";
+
+        // Default Initial Products
+        const initialProducts = [
+            { id: 1, name: "Pepsi Can 330ml", category: "Drinks", price: 3.00, img: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&q=80" },
+            { id: 2, name: "Fresh Orange Juice", category: "Drinks", price: 8.50, img: "https://images.unsplash.com/photo-1613478223719-2ab802602423?w=400&q=80" },
+            { id: 3, name: "Lays Classic Salted", category: "Chips", price: 4.00, img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400&q=80" },
+            { id: 4, name: "Doritos Nacho Cheese", category: "Chips", price: 5.50, img: "https://images.unsplash.com/photo-1527842891421-42eec6e703ea?w=400&q=80" },
+            { id: 5, name: "Mixed Baklava Sweets 500g", category: "Sweet", price: 25.00, img: "https://images.unsplash.com/photo-1519869325930-281384150729?w=400&q=80" },
+            { id: 6, name: "Dairy Milk Chocolate", category: "Sweet", price: 6.00, img: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&q=80" },
+            { id: 7, name: "Fresh Red Apples (1KG)", category: "Fruits", price: 7.00, img: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80" },
+            { id: 8, name: "Fresh Bananas (1KG)", category: "Fruits", price: 5.00, img: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&q=80" },
+            { id: 9, name: "Basmati Rice 5KG", category: "Food", price: 35.00, img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80" },
+            { id: 10, name: "Sunflower Cooking Oil 1.5L", category: "Food", price: 18.00, img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80" },
+            { id: 11, name: "Ariel Washing Powder 2.5KG", category: "NonFood", price: 28.00, img: "https://images.unsplash.com/photo-1585670210693-e7fdd16b142e?w=400&q=80" },
+            { id: 12, name: "Dettol Handwash 200ml", category: "NonFood", price: 9.50, img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80" },
+        ];
+
+        let products = JSON.parse(localStorage.getItem('nawabzada_products')) || initialProducts;
+        let cart = JSON.parse(localStorage.getItem('nawabzada_cart')) || [];
+        let currentFilter = 'all';
+
+        // Initialize App
+        function init() {
+            renderProducts();
+            updateCartUI();
+            checkUser();
+        }
+
+        // Render Product Grid
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const filtered = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.category.toLowerCase() === currentFilter.toLowerCase());
+
+            grid.innerHTML = '';
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 overflow-hidden flex flex-col justify-between transition">
+                        <div class="relative h-36 sm:h-44 bg-gray-100 overflow-hidden">
+                            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+                            <span class="absolute top-2 left-2 bg-black/70 text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded">
+                                ${p.category}
+                            </span>
+                        </div>
+                        <div class="p-3 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-gray-900 line-clamp-1">${p.name}</h4>
+                                <div class="text-emerald-700 font-extrabold text-sm sm:text-base mt-1">AED ${p.price.toFixed(2)}</div>
+                            </div>
+                            <button onclick="addToCart(${p.id})" class="mt-3 w-full bg-emerald-50 hover:bg-primary text-primary hover:text-white border border-primary/30 font-semibold py-1.5 rounded-lg text-xs transition flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('productCount').innerText = `${filtered.length} Items Found`;
+        }
+
+        // Filter Categories
+        function filterCategory(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('bg-white', 'text-gray-700');
+            });
+            event.target.classList.add('bg-primary', 'text-white');
+            document.getElementById('currentCategoryHeading').innerText = cat === 'all' ? 'All Products' : cat;
+            renderProducts();
+        }
+
+        // Cart Actions
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const exist = cart.find(item => item.id === id);
+
+            if (exist) {
+                exist.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateQty(id, change) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.qty += change;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function saveCart() {
+            localStorage.setItem('nawabzada_cart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((acc, item) => acc + item.qty, 0);
+            const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            
+            document.getElementById('cartCount').innerText = count;
+            document.getElementById('cartTotal').innerText = `AED ${total.toFixed(2)}`;
+
+            const container = document.getElementById('cartItemsList');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-gray-400"><i class="fa-solid fa-basket-shopping text-4xl mb-2"></i><p>Aapka cart khali hai.</p></div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            cart.forEach(item => {
+                container.innerHTML += `
+                    <div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg border">
+                        <div class="flex items-center space-x-2">
+                            <img src="${item.img}" class="w-12 h-12 rounded object-cover">
+                            <div>
+                                <h5 class="text-xs font-bold text-gray-800 line-clamp-1">${item.name}</h5>
+                                <div class="text-xs text-primary font-bold">AED ${item.price.toFixed(2)}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 bg-gray-200 rounded font-bold text-xs">-</button>
+                            <span class="text-xs font-bold">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 bg-gray-200 rounded font-bold text-xs">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // WhatsApp Checkout
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) {
+                alert("Pehle cart me koi item add karein!");
+                return;
+            }
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const delivery = document.getElementById('deliveryOption').value;
+
+            if (!name || !phone || !address) {
+                alert("Barahe karam Delivery ke liye Name, Phone aur Address fill karein!");
+                return;
+            }
+
+            let msg = `🛒 *NAWABZADA SUPERMARKET - NAYA ORDER*\n\n`;
+            msg += `👤 *Customer Name:* ${name}\n`;
+            msg += `📱 *Phone:* ${phone}\n`;
+            msg += `📍 *Delivery Address:* ${address}\n`;
+            msg += `🚚 *Delivery Type:* ${delivery}\n\n`;
+            msg += `📦 *ORDER ITEMS:*\n`;
+            
+            let grandTotal = 0;
+            cart.forEach((item, index) => {
+                let subTotal = item.price * item.qty;
+                grandTotal += subTotal;
+                msg += `${index + 1}. ${item.name} (${item.qty}x) = AED ${subTotal.toFixed(2)}\n`;
+            });
+
+            msg += `\n💰 *Total Amount:* AED ${grandTotal.toFixed(2)}\n`;
+            msg += `⚡ _Please confirm my order for fast delivery!_`;
+
+            const url = `https://wa.me/${WTSP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        // Admin: Add New Product
+        function handleProductAdd(e) {
+            e.preventDefault();
+            const name = document.getElementById('newProdName').value;
+            const category = document.getElementById('newProdCategory').value;
+            const price = parseFloat(document.getElementById('newProdPrice').value);
+            const img = document.getElementById('newProdImg').value;
+
+            const newProduct = {
+                id: Date.now(),
+                name,
+                category,
+                price,
+                img
+            };
+
+            products.unshift(newProduct);
+            localStorage.setItem('nawabzada_products', JSON.stringify(products));
+            renderProducts();
+            toggleModal('addProductModal');
+            document.getElementById('addProductForm').reset();
+            alert("Product kamiyabi se add ho gaya!");
+        }
+
+        // Login Logic
+        function handleLogin() {
+            const user = document.getElementById('loginUser').value;
+            if (user) {
+                localStorage.setItem('nawabzada_user', user);
+                checkUser();
+                toggleModal('loginModal');
+            }
+        }
+
+        function checkUser() {
+            const user = localStorage.getItem('nawabzada_user');
+            if (user) {
+                document.getElementById('userLabel').innerText = user;
+                document.getElementById('custName').value = user;
+            }
+        }
+
+        // Helper Modal Toggle
+        function toggleModal(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        // Run
+        init();
+    </script>
+</body>
+</html>
